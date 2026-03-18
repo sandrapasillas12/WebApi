@@ -1,11 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations; // <--- ESTA LÍNEA ES OBLIGATORIA
 
 namespace VeterinariaApi.Models
 {
     public class Factura
     {
-        [Key]
-        public int idFactura { get; set; }
+        [Key] // <--- Esto ahora sí brillará en azul o color clave
+        public int Id { get; set; }
+
         public int IdDueno { get; set; }
         public int IdVentas { get; set; }
         public decimal TotalPagado { get; set; }

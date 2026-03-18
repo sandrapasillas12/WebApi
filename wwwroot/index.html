@@ -1,0 +1,131 @@
+﻿<script src="/js/auth.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">
+        <img src="/img/logo.png">
+    </div>
+
+    <div class="usuario">
+        <img src="/img/Usuario_icono.png">
+        <span>Sandra</span>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <button onclick="irFacturacion()"><img src="/img/icono_facturacion.png"></button>
+    <button onclick="irInventario()"><img src="/img/icono_inventario.png"></button>
+    <button onclick="irVentas()"><img src="/img/icono_ventas.png"></button>
+    <button onclick="irConfiguracion()"><img src="/img/icono_configuracion.png"></button>
+</div>
+
+<!-- CONTENIDO -->
+<div class="main">
+    <div id="pantallas">
+
+    <!-- FACTURACIÓN -->
+    <div id="facturacion" class="pantalla activa">
+        <!-- tu sistema actual aquí -->
+    </div>
+
+    <!-- INVENTARIO -->
+    <div id="inventario" class="pantalla">
+        <h2>Inventario</h2>
+        <table id="tablaInventario"></table>
+    </div>
+
+    <!-- VENTAS -->
+    <div id="ventas" class="pantalla">
+        <h2>Historial de Ventas</h2>
+        <div id="listaVentas"></div>
+    </div>
+
+    <!-- CONFIGURACIÓN -->
+    <div id="configuracion" class="pantalla">
+        <h2>Configuración</h2>
+        <p>Ajustes del sistema</p>
+    </div>
+
+</div>
+
+    <!-- IZQUIERDA -->
+    <div class="panel-productos">
+
+        <div class="buscador">
+            <input type="text" id="buscar" placeholder="Buscar producto...">
+            <img src="/img/icono_lupa.png" onclick="buscarProducto()">
+        </div>
+
+        <div class="menu"></div>
+    </div>
+
+    <!-- DERECHA -->
+    <div class="panel-venta">
+
+        <h2>Venta</h2>
+
+        <table id="tabla">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cant</th>
+                    <th>Precio</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="totales">
+            <p>Descuento: $<span id="descuento">0</span></p>
+            <h2>Total: $<span id="total">0</span></h2>
+        </div>
+
+        <div class="acciones">
+            <button onclick="aplicarDescuento()">💸 Descuento</button>
+            <button onclick="cancelarVenta()">❌ Cancelar</button>
+            <button onclick="imprimir()">🧾 Imprimir</button>
+            <button class="btn-pagar" onclick="pagar()">💳 Pagar</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
+<div id="dashboard" class="pantalla">
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">Ventas hoy: $<span id="ventasHoy"></span></div>
+        <div class="card">Productos: <span id="totalProductos"></span></div>
+    </div>
+</div>
+async function cargarDashboard() {
+    let ventas = await fetch(`${API}/Facturas`).then(r => r.json());
+    let productos = await fetch(`${API}/Productos`).then(r => r.json());
+
+    let total = ventas.reduce((sum, v) => sum + v.total, 0);
+
+    document.getElementById("ventasHoy").innerText = total;
+    document.getElementById("totalProductos").innerText = productos.length;
+}
+<button onclick="agregarNuevoProducto()">+ Producto</button>
+<div id="configuracion" class="pantalla">
+    <h2>Configuración</h2>
+
+    <button onclick="toggleDarkMode()">Modo oscuro</button>
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+</div>

@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VeterinariaApi.Models;
-using VeterinariaApi.Models;
 
 namespace VeterinariaApi.Data
 {
@@ -14,10 +13,5 @@ namespace VeterinariaApi.Data
 
         public DbSet<Factura> Facturas { get; set; }
 
-    }
-
-    public class Factura
-    {
-        public required DbSet<Factura> Facturas { get; set; }
     }
 }

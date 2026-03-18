@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using VeterinariaApi.Data;
+using VeterinariaApi.Models;
 
 [ApiController]
 [Route("api/[controller]")]
